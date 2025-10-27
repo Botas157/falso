@@ -1,146 +1,166 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>AVISO — Site de Demonstração: NÃO CLIQUE em Links Não Verificados</title>
-<meta name="description" content="Demonstração educativa: site falso mostrando riscos de clicar em links. Use em apresentação." />
-<style>
-  :root{
-    --bg:#0f1724;
-    --card:#0b1220;
-    --accent:#ff5a5f;
-    --accent-dark:#cc474b;
-    --muted:#98a0b3;
-    --glass: rgba(255,255,255,0.03);
-    --success:#06d6a0;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg,#071028 0%, #081426 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
-  .wrap{max-width:1100px;margin:40px auto;padding:24px}
-  .hero{display:flex;gap:28px;align-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:28px;box-shadow: 0 8px 40px rgba(3,10,30,0.6);}
-  .left{flex:1}
-  .badge{display:inline-flex;align-items:center;gap:12px;background:linear-gradient(90deg,var(--accent),var(--accent-dark));padding:10px 14px;border-radius:12px;font-weight:800;color:white}
-  .badge svg{width:28px;height:28px}
-  h1{margin:14px 0 6px 0;font-size:34px;line-height:1.02;color:#fff}
-  p.lead{margin:0;color:var(--muted);font-size:15px}
-  .right{width:320px;min-width:260px;text-align:center}
-  .alert-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02)}
-  .big-warning{font-size:18px;font-weight:900;color:var(--accent); margin-bottom:6px}
-  .explain{color:var(--muted);font-size:13px}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ AVISO DE SEGURANÇA ⚠️</title>
+    <style>
+        /* Estilos CSS para tornar a página impactante */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
 
-  /* content sections */
-  section{margin-top:22px;background:var(--glass);padding:18px;border-radius:12px}
-  h2{margin:0 0 10px 0;font-size:20px}
-  ul{margin:8px 0 0 20px;color:var(--muted)}
-  .demo{display:flex;gap:18px;flex-wrap:wrap}
-  .demo .box{flex:1;min-width:280px;background:#071028;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
-  .link-sample{display:block;padding:14px;border-radius:8px;background:linear-gradient(90deg,#071a2a,#041022);color:#dbeafe;text-decoration:none;margin-bottom:8px}
-  .link-sample small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
-  .cta{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:10px;background:var(--success);color:#042225;text-decoration:none;font-weight:800}
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
 
-  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
-  .note{font-size:13px;color:#ffd6d6;background:rgba(255,90,95,0.06);padding:10px;border-radius:8px;margin-top:8px;color:#ffdede}
-  code{background:rgba(255,255,255,0.02);padding:4px 8px;border-radius:6px;color:#fff;font-weight:600}
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+            border-top: 10px solid #d9534f; /* Vermelho perigo */
+        }
 
-  /* small helper */
-  .inspect-tip{font-size:13px;color:var(--muted);margin-top:8px}
-  .danger{color:var(--accent);font-weight:800}
-  .visual{font-size:18px;font-weight:700;color:#fff;text-align:center;padding:18px;border-radius:8px;background:linear-gradient(90deg, rgba(255,90,95,0.06), rgba(255,90,95,0.03))}
-  @media(max-width:900px){
-    .hero{flex-direction:column;align-items:flex-start}
-    .right{width:100%}
-  }
-</style>
+        /* Ícone de aviso (SVG) */
+        .icon {
+            width: 80px;
+            height: 80px;
+            fill: #d9534f; /* Vermelho perigo */
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em; /* Tamanho grande */
+            font-weight: 900; /* Mais grosso */
+            color: #d9534f;
+            margin: 0;
+        }
+
+        .subtitulo {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .mensagem {
+            font-size: 1.1em;
+            margin: 25px 0;
+            line-height: 1.6;
+        }
+
+        .dicas-seguranca {
+            text-align: left;
+            margin-top: 30px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        .dicas-seguranca h2 {
+            margin-top: 0;
+            color: #0275d8; /* Azul seguro */
+            font-weight: 700;
+        }
+
+        .dicas-seguranca ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .dicas-seguranca li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        /* Ícones de check (✅) e (❌) para as dicas */
+        .dicas-seguranca li::before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 20px;
+        }
+        
+        /* Botão de confirmação */
+        .safe-button {
+            background-color: #5cb85c; /* Verde seguro */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .safe-button:hover {
+            background-color: #4a9d4a;
+        }
+    </style>
 </head>
 <body>
-<div class="wrap" role="main" aria-labelledby="site-title">
-  <div class="hero" role="banner">
-    <div class="left">
-      <div class="badge" aria-hidden="true">
-        <!-- big caution icon -->
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M11 6h2v6h-2zM11 14h2v2h-2z" fill="white"/>
-          <path d="M1 21h22L12 2 1 21z" stroke="white" stroke-width="0.5" fill="none"/>
+
+    <div class="container">
+        
+        <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.18c-5.42 0-9.82 4.4-9.82 9.82s4.4 9.82 9.82 9.82 9.82-4.4 9.82-9.82S17.42 2.18 12 2.18zm-1.09 14.55V15.5c0-.6.49-1.09 1.09-1.09s1.09.49 1.09 1.09v1.23c0 .6-.49 1.09-1.09 1.09s-1.09-.49-1.09-1.09zm0-4.36V7.27c0-.6.49-1.09 1.09-1.09s1.09.49 1.09 1.09v5.1c0 .6-.49 1.09-1.09 1.09s-1.09-.49-1.09-1.09z"/>
         </svg>
-        AVISO (DEMONSTRAÇÃO)
-      </div>
-      <h1 id="site-title">ATENÇÃO — Site FALSO. NÃO CLIQUE EM LINKS NÃO VERIFICADOS</h1>
-      <p class="lead">Este site é uma demonstração educativa criada para mostrar como links e páginas falsas enganam usuários. Sempre verifique o destino real antes de clicar.</p>
+
+        <h1>CUIDADO!</h1>
+        <p class="subtitulo">Este foi um link de uma simulação de Phishing.</p>
+
+        <p class="mensagem">
+            Em um cenário real, se esta fosse uma página maliciosa, seus dados (como senhas, informações pessoais e bancárias) poderiam ter sido <strong>capturados neste exato momento</strong>.
+        </p>
+
+        <div class="dicas-seguranca">
+            <h2>Como se proteger de ataques de Phishing?</h2>
+            <ul>
+                <li>
+                    <strong>VERIFIQUE O REMETENTE:</strong> Antes de clicar, confira se o e-mail ou mensagem veio de uma fonte confiável.
+                </li>
+                <li>
+                    <strong>PASSE O MOUSE SOBRE O LINK:</strong> Sem clicar, posicione o mouse sobre o link ou botão para ver o endereço real no canto inferior do navegador. Se parecer suspeito, não clique.
+                </li>
+                <li>
+                    <strong>DESCONFIE DA URGÊNCIA:</strong> Mensagens como "Sua conta será bloqueada" ou "Ganhou um prêmio" são táticas para explorar a "falha humana" [Source 83] e fazer você agir por impulso [Source 58].
+                </li>
+                <li>
+                    <strong>NUNCA INFORME SENHAS:</strong> Bancos e empresas sérias NUNCA pedirão sua senha ou dados confidenciais por e-mail [Source 57].
+                </li>
+            </ul>
+        </div>
+
+        <button class="safe-button" onclick="fecharAviso()">
+            Entendido. Estou seguro.
+        </button>
     </div>
 
-    <div class="right">
-      <div class="alert-card" aria-live="polite">
-        <div class="big-warning">!!!!!! PERIGO — AMBIENTE CONTROLADO !!!!!!</div>
-        <div class="explain">Em um ataque real, clicar pode comprometer dados. Esta página mostra como identificar sinais de phishing e links falsos.</div>
-      </div>
+    <script>
+        // Script simples para o botão
+        function fecharAviso() {
+            alert('Parabéns! Você aprendeu a identificar um risco.\n\nEsta foi uma simulação pedagógica para a apresentação de Segurança da Informação.');
+            // Em um cenário real, você poderia redirecionar para o site oficial da empresa.
+            // window.location.href = "https://site.seguro.com.br";
+        }
+    </script>
 
-      <div style="margin-top:12px" aria-hidden="true">
-        <div class="visual">DEMONSTRAÇÃO: NÃO ENVIE DADOS REAIS</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- sections -->
-  <section aria-labelledby="how">
-    <h2 id="how">Como este golpe funciona (resumo)</h2>
-    <ul>
-      <li>O texto do link pode ser diferente do destino — o que você vê nem sempre é o que será aberto.</li>
-      <li>Phishers usam domínios parecidos, encurtadores e redirecionamentos para enganar.</li>
-      <li>Antes de clicar: passe o mouse, copie o link e verifique o hostname.</li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="demo">
-    <h2 id="demo">Demonstração prática — passe o mouse sobre os links</h2>
-    <div class="demo">
-      <div class="box">
-        <p style="margin:0 0 8px 0;font-weight:800">Exemplo 1 (texto confiável, destino diferente)</p>
-        <!-- visible text looks like a bank but href goes to demo host -->
-        <a class="link-sample" id="fakeLink1" href="http://localhost:8000/demo_link.html" target="_blank" rel="noopener noreferrer">
-          https://www.banco-confiavel.com
-          <small>Texto exibido: parece um banco — mas o destino real é outro.</small>
-        </a>
-        <div class="inspect-tip">Passe o mouse sobre o link e observe o destino na barra de status do navegador, ou clique com botão direito → <em>Copiar link</em> e cole em um editor para ver o URL real.</div>
-      </div>
-
-      <div class="box">
-        <p style="margin:0 0 8px 0;font-weight:800">Exemplo 2 (link encurtado)</p>
-        <a class="link-sample" id="fakeLink2" href="http://localhost:8000/redirect_demo" target="_blank" rel="noopener noreferrer">
-          https://bit.ly/entrada-123
-          <small>Encaminha para um destino (no demo: localhost). Em ambientes reais, encurtadores ocultam o destino final.</small>
-        </a>
-        <button class="cta" id="copyBtn" onclick="copySample()">Copiar link (para inspecionar)</button>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="tips">
-    <h2 id="tips">Checklist rápido — antes de clicar</h2>
-    <ul>
-      <li>Passe o cursor sobre o link — o destino aparece na barra de status.</li>
-      <li>Copie o link (botão direito → copiar endereço) e cole num editor para ver o hostname.</li>
-      <li>Verifique se o domínio é exatamente o esperado (ex.: <code>meubanco.com</code> ≠ <code>meubanco.login.example.com</code>).</li>
-      <li>Se houver dúvida, não clique — acesse o site digitando o domínio oficial no navegador.</li>
-    </ul>
-    </section>
-
-  <footer>
-    <div>Material de demonstração — uso educativo. Mantenha a ética: não use técnicas de phishing contra pessoas reais.</div>
-  </footer>
-</div>
-
-<script>
-  // small helper to copy the sample link target (for demo)
-  function copySample(){
-    const el = document.getElementById('fakeLink2');
-    const url = el.getAttribute('href');
-    navigator.clipboard && navigator.clipboard.writeText(url).then(function(){
-      alert("Link copiado para a área de transferência:\n" + url + "\nCole num editor para inspecionar.");
-    }, function(){
-      prompt("Copie manualmente o link abaixo:", url);
-    });
-  }
-</script>
 </body>
 </html>
